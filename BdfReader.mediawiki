@@ -8,6 +8,9 @@ There are four types of BdfReader objects:
 *'''BdfReaderXz''': Functional only if BdfCpp was compiled with XZ support enabled, which will require you to also distribute the xz library with your application. Handles binary BDF data that was compressed using XZ.
 
 ==Usage==
+===Default===
+Default initialising a BdfReader is well-defined and will simply result in a blank object.
+
 ===Unserialisation===
 Unserialisation is handled by each object's constructor. Possible constructor signatures are documented in the table below.
 {|-
@@ -24,4 +27,61 @@ Unserialisation is handled by each object's constructor. Possible constructor si
 |Yes
 |Yes
 |Sources BDF data from the file given at filename.
+|-
+|<code>const char* data, uint64_t size</code>
+|No
+|Yes
+|No
+|No
+|Reads BDF data from the char array at data, up to size number of bytes.
+|-
+|<code>explicit std::string data</code>
+|No
+|Yes
+|No
+|No
+|Sources BDF data from the narrow-encoded string given at data.
+|-
+|<code>explicit std::wstring data</code>
+|No
+|Yes
+|No
+|No
+|Sources BDF data from the wide-encoded string given at data.
+|}
+
+Once construction is finished, getObject() will return a representation of the data.
+
+==Serialisation==
+To serialise data, call one of the serialisation methods that BdfReader supports.
+
+Note that because the base BdfReader object supports all serialisation methods, all BdfReader objects and their subclasses can serialise any kind of BDF format data.
+{|-
+!Signature
+!Description
+!Type
+|-
+|<code>void serialize(char** data, int* size);</code>
+|Writes data to the char array at char. The pointed at integer at size is set to the total number of bytes written.
+|Binary
+|-
+|<code>std::string serialize();</code>
+|Returns data as a string.
+|Binary
+|-
+|void serialize(std::filesystem::path filename);</code>
+|Writes data to the file given at filename. It is recommended that filename.extension() == "bdf".
+|Binary
+|-
+|<code>std::string serializeHumanReadable();</code>
+|Returns data as a string.
+|Human-readable
+|-
+|<code>void serializeHumanReadable(std::ostream &stream);</code>
+|Streams data to the stream given at stream.
+|Human-readable
+|-
+|<code>void serializeHumanReadable(std::filesystem::path filename);</code>
+|Writes data to the file given at filename. It is recommended that filename.extension() == "hbdf".
+|Human-readable
 |}
