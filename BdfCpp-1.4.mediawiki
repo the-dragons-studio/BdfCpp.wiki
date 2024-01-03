@@ -1,0 +1,1 @@
+'''BdfCpp 1.4''' is intended to be a small parallel update to [[BdfCpp 2.0]]. Mostly backporting the modern touch-ups from 2.0 such as Doxygen documentation and minor API updates such as version.hpp and a move constructor, the core API however remains unchanged from the BdfCpp original repository.
