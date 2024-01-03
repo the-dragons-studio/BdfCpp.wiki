@@ -29,8 +29,8 @@ Unserialisation is handled by each object's constructor. Possible constructor si
 |Sources BDF data from the file given at filename.
 |-
 |<code>const char* data, uint64_t size</code>
-|No
 |Yes
+|No
 |No
 |No
 |Reads BDF data from the char array at data, up to size number of bytes.
@@ -38,7 +38,7 @@ Unserialisation is handled by each object's constructor. Possible constructor si
 |<code>explicit std::string data</code>
 |No
 |Yes
-|No
+|Yes
 |No
 |Sources BDF data from the narrow-encoded string given at data.
 |-
