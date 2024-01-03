@@ -52,7 +52,11 @@ Unserialisation is handled by each object's constructor. Possible constructor si
 |Sources BDF data from the wide-encoded string given at data.
 |}
 
-Once construction is finished, getObject() will return a representation of the data.
+===Interaction===
+Once construction is finished, the main method of interacting with BDF data is to get a pointer to the reader's BdfObject using <code>getObject()</code>. Default-initialised readers will contain an empty BdfObject, whereas readers constructed from unserialising data will contain a BdfObject that programatically represents the data. See BdfObject for further info.
+
+===Moving===
+BdfReader objects may be moved from, but not copied. When a BdfReader is moved, the moved to reader gains ownership of all BdfObjects the previous reader owned, and the moved from reader becomes a default initialised reader (using this reader for setting objects is well-defined).
 
 ===Serialisation===
 To serialise data, call one of the serialisation methods that BdfReader supports.
