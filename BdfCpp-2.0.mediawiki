@@ -1,0 +1,1 @@
+'''BdfCpp''' is a major upgrade to BdfCpp. It introduces breaking changes to the API mostly involving some changes to object getters. In contrast, [[BdfCpp 1.4]] keeps the same core API as the original fork.
