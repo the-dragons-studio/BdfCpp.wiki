@@ -52,7 +52,7 @@ Unserialisation is handled by each object's constructor. Possible constructor si
 
 Once construction is finished, getObject() will return a representation of the data.
 
-==Serialisation==
+===Serialisation===
 To serialise data, call one of the serialisation methods that BdfReader supports.
 
 Note that because the base BdfReader object supports all serialisation methods, all BdfReader objects and their subclasses can serialise any kind of BDF format data.
@@ -69,7 +69,7 @@ Note that because the base BdfReader object supports all serialisation methods, 
 |Returns data as a string.
 |Binary
 |-
-|void serialize(std::filesystem::path filename);</code>
+|<code>void serialize(std::filesystem::path filename);</code>
 |Writes data to the file given at filename. It is recommended that filename.extension() == "bdf".
 |Binary
 |-
