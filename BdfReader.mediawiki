@@ -7,6 +7,8 @@ There are four types of BdfReader objects:
 *'''BdfReaderGzip''': Functional only if BdfCpp was compiled with GZip support enabled, which will require you to also distribute the zlib library with your application. Handles binary BDF data that was compressed using GZip.
 *'''BdfReaderXz''': Functional only if BdfCpp was compiled with XZ support enabled, which will require you to also distribute the xz library with your application. Handles binary BDF data that was compressed using XZ.
 
+The behaviour of an incorrect BdfReader type for your data, for example a BdfReaderHuman used for unserialising binary data, is undefined.
+
 ==Usage==
 ===Default===
 Default initialising a BdfReader is well-defined and will simply result in a blank object.
