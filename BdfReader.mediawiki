@@ -1,0 +1,27 @@
+'''BdfReader''' objects handle unserialisation and serialisation of BDF data and should be the main entry point for first interacting with the BdfCpp library.
+
+==Overview==
+There are four types of BdfReader objects:
+*'''BdfReader''': Handles binary BDF data.
+*'''BdfReaderHuman''': Handles human-readable format BDF data.
+*'''BdfReaderGzip''': Functional only if BdfCpp was compiled with GZip support enabled, which will require you to also distribute the zlib library with your application. Handles binary BDF data that was compressed using GZip.
+*'''BdfReaderXz''': Functional only if BdfCpp was compiled with XZ support enabled, which will require you to also distribute the xz library with your application. Handles binary BDF data that was compressed using XZ.
+
+==Usage==
+===Unserialisation===
+Unserialisation is handled by each object's constructor. Possible constructor signatures are documented in the table below.
+{|-
+!Signature
+!BdfReader?
+!BdfReaderHuman?
+!BdfReaderGzip?
+!BdfReaderXz?
+!Description
+|-
+|<code>explicit std::filesystem::path filename</code>
+|Yes
+|Yes
+|Yes
+|Yes
+|Sources BDF data from the file given at filename.
+|}
