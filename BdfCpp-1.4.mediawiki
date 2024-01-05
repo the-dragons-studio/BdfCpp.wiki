@@ -2,6 +2,7 @@
 
 ==Changelog since 1.3==
 *(jsrobson1) Made everything used linked lists instead of arrays.
+*(jsrobson1) '''All classes now belong to the Bdf namespace instead of global namespace.''' When upgrading from 1.3 to 1.4, you will need to ensure that all uses of BdfCpp objects receive this namespace prefix.
 *Switched from Unix Makefile to CMake. (You can still generate Unix Makefiles using <code>cmake . -G "Unix Makefiles"</code>).
 *Added version.hpp, which allows obtaining the version number and build date of the BdfCpp static or shared library.
 *Added Doxygen comments and documentation
