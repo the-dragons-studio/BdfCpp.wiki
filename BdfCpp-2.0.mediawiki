@@ -2,6 +2,6 @@
 
 ==New additions==
 ===C++20 features===
-*Iterators: BdfList and BdfNamedList feature iterators (both volatile and const) accessible using the member functions <code>begin()/cbegin()</code> and <code>end()/cend()</code>.
+*Iterators: BdfList and BdfNamedList feature <code>std::bidrectional_iterator</code>s (both volatile and const) accessible using the member functions <code>begin()/cbegin()</code> and <code>end()/cend()</code>. The volatile iterators are also implicitly convertible to const iterators.
 **Regardless of C++ standard, <code>BdfList::clear()</code> and <code>BdfList::get()</code> now internally use iterators.
 *<code>operator<=></code> for BdfObject, BdfList and BdfNamedList.
