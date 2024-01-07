@@ -1,1 +1,7 @@
 '''BdfCpp''' is a major upgrade to BdfCpp. It introduces breaking changes to the API mostly involving some changes to object getters. In contrast, [[BdfCpp 1.4]] keeps the same core API as the original fork.
+
+==New additions==
+===C++20 features===
+*Iterators: BdfList and BdfNamedList feature iterators (both volatile and const) accessible using the member functions <code>begin()/cbegin()</code> and <code>end()/cend()</code>.
+**Regardless of C++ standard, <code>BdfList::clear()</code> and <code>BdfList::get()</code> now internally use iterators.
+*<code>operator<=></code> for BdfObject, BdfList and BdfNamedList.
