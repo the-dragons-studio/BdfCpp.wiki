@@ -1,7 +1,17 @@
 '''BdfCpp''' is a major upgrade to BdfCpp. It introduces breaking changes to the API mostly involving some changes to object getters. In contrast, [[BdfCpp 1.4]] keeps the same core API as the original fork.
 
 ==New additions==
-===C++20 features===
+*BdfList method additions:
+**<code>findKey()</code>: Given a BdfObject, finds the object's key in the list.
+**<code>reserve()</code>: Ensure that up to a given number of elements are present and writable in the list.
+**<code>shrinkToFit()</code>: Remove elements from the end of the list up until the first non-nullptr item.
+
+===C++20-only features===
 *Iterators: BdfList and BdfNamedList feature <code>std::bidrectional_iterator</code>s (both volatile and const) accessible using the member functions <code>begin()/cbegin()</code> and <code>end()/cend()</code>. The volatile iterators are also implicitly convertible to const iterators.
 **Regardless of C++ standard, <code>BdfList::clear()</code> and <code>BdfList::get()</code> now internally use iterators.
 *<code>operator<=></code> for BdfObject, BdfList and BdfNamedList.
+
+==Breaking changes==
+*Minimum standard increased to C++17 for library use, and C++20 to compile.
+*BdfObject methods have changed:
+**<code>getList()</code> and <code>getNamedList()</code> no longer cast the object to a list/named list if the object isn't already one. If this behaviour is desired, use <code>getOrNewList()</code> or <code>getOrNewNamedList()</code> respectively.
