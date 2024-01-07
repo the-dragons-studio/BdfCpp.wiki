@@ -2,16 +2,19 @@
 
 ==New additions==
 *BdfList method additions:
-**<code>findKey()</code>: Given a BdfObject, finds the object's key in the list.
+**<code>find()</code> and <code>findKey()</code>: Given a BdfObject, finds the object's iterator or key respectively in the list.
 **<code>reserve()</code>: Ensure that up to a given number of elements are present and writable in the list.
-**<code>shrinkToFit()</code>: Remove elements from the end of the list up until the first non-nullptr item.
+**<code>resize()</code>: Forces the list to be the given size. If the requested size is smaller than the current size, elements starting from the end up until the requested size are discarded. If the requested size is larger, has the same effect as <code>reserve()</code>
+**<code>shrinkUndefinedObjects()</code>: Remove elements containing only undefined BdfObjects up until the first defined BdfObject.
+**<code>cleanupUndefinedObjects()</code>: Purge all undefined BdfObjects from the list.
 
 ===C++20-only features===
 *Iterators: BdfList and BdfNamedList feature <code>std::bidrectional_iterator</code>s (both volatile and const) accessible using the member functions <code>begin()/cbegin()</code> and <code>end()/cend()</code>. The volatile iterators are also implicitly convertible to const iterators.
-**Regardless of C++ standard, <code>BdfList::clear()</code> and <code>BdfList::get()</code> now internally use iterators.
+**Regardless of C++ standard, BdfList's <code>clear()</code> and <code>get()</code> method now internally use iterators.
 *<code>operator<=></code> for BdfObject, BdfList and BdfNamedList.
 
 ==Breaking changes==
 *Minimum standard increased to C++17 for library use, and C++20 to compile.
-*BdfObject methods have changed:
+*BdfObject methods have been changed for increased clarity and code safety:
 **<code>getList()</code> and <code>getNamedList()</code> no longer cast the object to a list/named list if the object isn't already one. If this behaviour is desired, use <code>getOrNewList()</code> or <code>getOrNewNamedList()</code> respectively.
+*The Item subclasses of BdfList and BdfNamedList are now private, as are their corresponding getters. All public facing methods return BdfObject pointers instead.
