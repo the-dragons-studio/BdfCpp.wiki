@@ -1,4 +1,4 @@
-'''BdfCpp 1.4''' is intended to be a small parallel update to [[BdfCpp 2.0]]. It backports modern touch-ups from 2.0 such as Doxygen documentation, switching to a CMake build system and therefore allowing well-formed building on other systems such as Windows mingw-w64 and minor API updates such as version.hpp and move construction/assignment for BdfReader. The core API however remains unchanged from the BdfCpp original repository with no breaking changes.
+'''BdfCpp 1.4''' is intended to be a small parallel update to [[BdfCpp 2.0]]. It backports modern touch-ups from 2.0 such as Doxygen documentation, switching to a CMake build system and therefore allowing well-formed building on other systems such as Windows mingw-w64 and minor API updates such as version.hpp and move construction/assignment for BdfReader. No hard breaking changes to the API were made in this version, but some deprecations were made (some methods will raise hard deprecation warnings for C++14 or later projects). It is useful to use 1.4 as a stepping stone during migration from 1.3 to 2.0.
 
 ==Changelog since 1.3==
 *(jsrobson1) Made everything used linked lists instead of arrays.
@@ -9,4 +9,6 @@
 *Some convenience functions such as <code>explicit operator bool()</code> for BdfObject and move constructors/assignment for BdfReader.
 
 ==Deprecations==
+*All getters for <code>BdfList::Item</code> pointers and overloads that take them will be marked private from 2.0 onwards. Direct accessing BdfList's linked list will no longer be permitted for safety.
 *<code>BdfNamedList::remove()</code> due to its surprising effect of not just removing elements, but returning them. These will be replaced with <code>BdfNamedList::pop()</code> in 2.0.0, and a new method will take its place that actually deletes elements.
+*Implicit construction of BdfReaderHuman using std::string and std::wstring. These constructors will be marked explicit from 2.0 onwards to prevent accidental construction.
