@@ -2,6 +2,7 @@ BdfCpp's public interface is provided with a '''stable interface policy'''. Code
 
 ==Deprecation==
 *Once code or behaviour is marked deprecated, it MAY be removed in the next major version as defined by Semantic Versioning.
+*Deprecations MUST NOT occur in patch versions; they MAY only occur in minor or major versions.
 *Code that is wholly deprecated MUST be marked with the Doxygen tag <code>@deprecated since x.y.z</code>, where x.y.z is the version after which the deprecation became active. The <code>@deprecated</code> tag may contain other explanatory information, such as which alternatives will be available.
 *Code marked as deprecated MUST also be marked with the C++ attribute <code>[[deprecated]]</code> IFF it is possible to do so.
 
