@@ -13,14 +13,14 @@ The behaviour of an incorrect BdfReader type for your data, for example a BdfRea
 ===Default===
 Default initialising a BdfReader is well-defined and will simply result in a blank object.
 
-<syntaxhighlight lang="cpp" line="1">
+<pre>
 BdfReader reader;
 BdfObject* bdf;
 
 bdf = reader.getObject();
 bdf->getType() // == BdfTypes::UNDEFINED
 bdf->setString("Hello world!"); // Well-defined; converts the object to a string.
-</syntaxhighlight>
+</pre>
 
 ===Unserialisation===
 Unserialisation is handled by each object's constructor. Possible constructor signatures are documented in the table below.
