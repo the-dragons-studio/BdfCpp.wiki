@@ -7,3 +7,6 @@
 *Added version.hpp, which allows obtaining the version number and build date of the BdfCpp static or shared library.
 *Added Doxygen comments and documentation
 *Some convenience functions such as <code>explicit operator bool()</code> for BdfObject and move constructors/assignment for BdfReader.
+
+==Deprecations==
+*<code>BdfNamedList::remove()</code> due to its surprising effect of not just removing elements, but returning them. These will be replaced with <code>BdfNamedList::pop()</code> in 2.0.0, and a new method will take its place that actually deletes elements.
