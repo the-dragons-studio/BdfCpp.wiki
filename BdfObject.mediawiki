@@ -2,7 +2,7 @@
 
 ==Types==
 ===Undefined===
-Undefined types are usually the result of a default-initialised BdfObject. They cannot be cast to any value, but can be converted to any other object.
+Undefined types are usually the result of a default-initialised BdfReader. They cannot be cast to any value, but can be converted to any other object.
 
 <pre>
 Bdf::BdfReader reader; // Default-initialised BdfReader.
