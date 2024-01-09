@@ -1,17 +1,27 @@
 BdfCpp's public interface is provided with a '''stable interface policy'''. Code mentioned in this policy is guranteed not to be subject to breaking changes without going through the deprecation process.
 
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119.
+
 ==Deprecation==
-*Once code or behaviour is marked deprecated, it MAY be removed in the next major version as defined by Semantic Versioning.
-*Deprecations MUST NOT occur in patch versions; they MAY only occur in minor or major versions.
-*Deprecated code MUST be deprecated for one whole major version cycle. For example, one MUST NOT remove code in 3.0.0 that was not deprecated during any 2.x.x version.
-*Code that is wholly deprecated MUST be marked with the Doxygen tag <code>@deprecated since x.y.z</code>, where x.y.z is the version after which the deprecation became active. The <code>@deprecated</code> tag may contain other explanatory information, such as which alternatives will be available.
-*Code marked as deprecated MUST also be marked with the C++ attribute <code>[[deprecated]]</code> IFF it is possible to do so.
+#Once code or behaviour is marked deprecated, it MAY be removed or breakingly refactored in the next major version as defined by Semantic Versioning.
+#Deprecations MUST NOT occur in patch versions; they MAY only occur in minor or major versions.
+#Deprecated code MUST be deprecated for one whole major version cycle before it is eligible for removal or refactoring under item 1. For example, one MUST NOT remove code in 3.0.0 that was not deprecated during any 2.x.x version.
+#Code that is wholly deprecated MUST be marked with the Doxygen tag <code>@deprecated since x.y.z</code>, where x.y.z is the version after which the deprecation became active. The <code>@deprecated</code> tag may contain other explanatory information, such as exactly which behaviour of the method is deprecated out of its given functionality, and which alternatives will be available.
+#Code marked as deprecated MUST also be marked with the C++ attribute <code>[[deprecated]]</code> IFF it is appropriate to do so.
+#Callers SHOULD be prepared to notice and remove dependency on deprecated behaviour when upgrading to a major version; especially if it is also tagged <code>[[deprecated]]</code> under the terms of item 5.
+
+==Stable==
+#The following subsections document the stability of performing certain actions with BdfCpp objects and methods.
+
+==Stable to call==
+#It is generally stable to call any public method on any BdfCpp object.
+#Callers MUST NOT attempt to use any method or class marked <code>@internal</code>. Those are for internal use by BdfCpp native code only, and may present hidden, undocumented dangers. These methods are not subject to the deprecation policy; they MAY breakingly change at any time. Note that the act of marking a method previously not marked <code>@internal</code> as <code>@internal</code> is itself subject to the deprecation policy.
 
 ==Stable to extend==
-*Classes marked <code>@stable to extend</code> MAY be safely inherited from.
-*At this time, the only class marked <code>@stable to extend</code> is <code>BdfReader</code> since 2.0.0
+#Classes marked <code>@stable to extend</code> MAY be safely inherited from.
+#At this time, the only class marked <code>@stable to extend</code> is <code>BdfReader</code> since 2.0.0
 
 ==Newable==
-*Classes marked <code>@newable</code> MAY be safely created; either on the stack or on the heap.
-*Classes lacking this gurantee SHOULD NOT be created; however, nothing in this subsection implies that instances of non-marked classes may not be used by callers if a different class uses them as a return value.
-*At this time, the only classes marked <code>@newable</code> are BdfReader and all its subclasses.
+#Classes marked <code>@newable</code> MAY be safely created; either on the stack or on the heap.
+#Classes lacking this gurantee SHOULD NOT be created; however, nothing in this subsection implies that instances of non-marked classes may not be used by callers if a different class uses them as a return value.
+#At this time, the only classes marked <code>@newable</code> are BdfReader and all its subclasses.
