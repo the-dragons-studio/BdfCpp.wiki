@@ -139,7 +139,7 @@ Note that because the base BdfReader object supports all serialisation methods, 
 ==Destruction==
 When a BdfReader is freed, either by going out of scope or being replaced during move assignment, all objects it owns are also freed and their pointers become invalid. Continuing to dereference them will cause undefined behaviour.
 
-If an expiring reader's lifetime needs to be extended, use move assignemnt or construction which will transfer ownership to a new reader.
+If an expiring reader's lifetime needs to be extended, use move assignment or construction which will transfer ownership to a new reader.
 
 <pre>
 BdfObject* bdf;
