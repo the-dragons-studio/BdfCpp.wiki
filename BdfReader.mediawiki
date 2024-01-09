@@ -17,8 +17,8 @@ Default initialising a BdfReader is well-defined and will simply result in a bla
 BdfReader reader;
 BdfObject* bdf;
 
-bdf = reader.getObject();
-bdf->getType() // == BdfTypes::UNDEFINED
+bdf = reader.getObject(); // Obtains a pointer to reader's object.
+bdf->getType() // Well-defined; getType() == BdfTypes::UNDEFINED
 bdf->setString("Hello world!"); // Well-defined; converts the object to a string.
 </pre>
 
@@ -65,7 +65,43 @@ Unserialisation is handled by each object's constructor. Possible constructor si
 Once construction is finished, the main method of interacting with BDF data is to get a pointer to the reader's BdfObject using <code>getObject()</code>. Default-initialised readers will contain an empty BdfObject, whereas readers constructed from unserialising data will contain a BdfObject that programatically represents the data. See BdfObject for further info.
 
 ===Moving===
-BdfReader objects may be moved from, but not copied. When a BdfReader is moved, the moved to reader gains ownership of all BdfObjects the previous reader owned, and the moved from reader becomes a default initialised reader (using this reader for setting objects is well-defined).
+BdfReader objects may be moved from, but not copied. When a BdfReader is moved, the moved to reader gains ownership of all BdfObjects the previous reader owned, and the moved from reader becomes a default initialised reader (using this reader for setting objects is well-defined). This is useful if the lifetime of an expiring reader needs to be extended to avoid it being freed (and undefined behaviour resulting from dereferencing its pointers).
+
+<pre>
+
+BdfObject* bdf;
+
+{
+    BdfReader expiringReader;
+    bdf = expiringReader.getObject();
+} // expiringReader is freed at this point
+
+// bdf->setString("Hello undefined behaviour!"); // Undefined behaviour since bdf was freed when expiringReader was freed.
+
+BdfReader movedReader;
+
+{
+    BdfReader expiringReader;
+    bdf = expiringReader.getObject();
+
+    /*
+     * Transfer ownership of bdf from expiringReader to movedReader using move assignment.
+     * This causes expiringReader to contain the same contents as a default-constructed
+     * reader (so will be empty), but that's okay since we won't be using expiringReader again
+     * anyway.
+     *
+     * Be careful with move assignment, as this frees the contents of movedReader as well, so
+     * dereferencing its getObject() pointer after this would also cause undefined behaviour!
+     */
+    movedReader = std::move(expiringReader);
+} // expiringReader is freed at this point, but movedReader is NOT freed
+
+bdf->setString("Hello defined behaviour!"); // OK; bdf still refers to movedReader (formerly expiringReader)'s object
+
+// You can also use the move constructor to move readers.
+Bdf::BdfReader movedAgainReader(std::move(movedReader));
+// Bdf::BdfReader copiedReader(movedAgainReader); // Compile error: copy constructor is deleted.
+</pre>
 
 ===Serialisation===
 To serialise data, call one of the serialisation methods that BdfReader supports.
