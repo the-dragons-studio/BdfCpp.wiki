@@ -1,1 +1,13 @@
-#REDIRECT [[BdfReader]]
+'''BdfReaderHuman''' objects unserialise human-readable data instead of binary data.
+
+==Unserialisation==
+To unserialise data, pass it to one of BdfReaderHuman's constructors, as you would for BdfReader.
+
+<pre>
+std::string humanReadable = "{\"Hello\": \"World!\"}"; // Contains a named list with one tag named Hello containing string World!.
+Bdf::BdfReaderHuman reader(humanReadable);
+Bdf::BdfObject* bdf = reader.getObject();
+
+assert(bdf->getType() == Bdf::BdfTypes::NAMED_LIST);
+assert(bdf->getObject()->getNamedList()->getKey("Hello")->getString() == "World!");
+</pre>
