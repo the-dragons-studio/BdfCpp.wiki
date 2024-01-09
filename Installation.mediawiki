@@ -4,7 +4,7 @@ The exact requirements for BdfCpp depend on which version you would like to inst
 !Version
 !Requirements
 |-
-|Pre-1.4 (jsrobson1/BdfCpp)
+|Pre-1.4 (jsrobson10/BdfCpp)
 |C++11, Unix make
 |-
 |1.4
