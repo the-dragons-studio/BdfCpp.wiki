@@ -3,7 +3,7 @@
 ==Overview==
 There are four types of BdfReader objects:
 *'''BdfReader''': Handles binary BDF data.
-*'''BdfReaderHuman''': Handles human-readable format BDF data.
+*'''[[BdfReaderHuman]]''': Handles human-readable format BDF data.
 *'''BdfReaderGzip''': Functional only if BdfCpp was compiled with GZip support enabled, which will require you to also distribute the zlib library with your application. Handles binary BDF data that was compressed using GZip.
 *'''BdfReaderXz''': Functional only if BdfCpp was compiled with XZ support enabled, which will require you to also distribute the xz library with your application. Handles binary BDF data that was compressed using XZ.
 
@@ -60,6 +60,8 @@ Unserialisation is handled by each object's constructor. Possible constructor si
 |No
 |Sources BDF data from the wide-encoded string given at data.
 |}
+
+For more information on the specific behaviour of classes when unserialising data, see their respective pages. 
 
 ===Interaction===
 Once construction is finished, the main method of interacting with BDF data is to get a pointer to the reader's BdfObject using <code>getObject()</code>. Default-initialised readers will contain an empty BdfObject, whereas readers constructed from unserialising data will contain a BdfObject that programatically represents the data. See BdfObject for further info.
