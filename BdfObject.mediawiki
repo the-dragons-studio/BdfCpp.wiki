@@ -1,0 +1,15 @@
+'''BdfObject''' objects represent entries on BDF data. They can be set to one of many different types, and can be converted.
+
+==Types==
+===Undefined===
+Undefined types are usually the result of a default-initialised BdfObject. They cannot be cast to any value, but can be converted to any other object.
+
+<pre>
+Bdf::BdfReader reader; // Default-initialised BdfReader.
+Bdf::BdfObject bdf = reader.getObject();
+
+assert(bdf->getType() == Bdf::BdfTypes::UNDEFINED);
+
+// Note that undefined type BdfObjects can be converted to any other type.
+bdf->setString("Hello defined object!");
+</pre>
