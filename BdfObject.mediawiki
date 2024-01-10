@@ -6,7 +6,7 @@ Undefined types are usually the result of a default-initialised BdfReader. They 
 
 <pre>
 Bdf::BdfReader reader; // Default-initialised BdfReader.
-Bdf::BdfObject bdf = reader.getObject();
+Bdf::BdfObject* bdf = reader.getObject();
 
 assert(bdf->getType() == Bdf::BdfTypes::UNDEFINED);
 
