@@ -25,3 +25,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 #Classes marked <code>@newable</code> MAY be safely created; either on the stack or on the heap.
 #Classes lacking this gurantee SHOULD NOT be created; however, nothing in this subsection implies that instances of non-marked classes may not be used by callers if a different class uses them as a return value.
 #At this time, the only classes marked <code>@newable</code> are BdfReader and all its subclasses.
+
+==Internal and unstable==
+Code marked with the Doxygen tag <code>@internal</code> are considered internal methods. Internal methods are exempt from the deprecation policy. Public methods MUST NOT attempt to use them, even if there appears to be no alternative available, as they may change without notice. Where possible, the method SHOULD be marked <code>private</code> to prevent accidental use by callers. In BdfCpp v3.0 (which is planned to be a C++20 module, rather than header-based), the library SHOULD NOT mark them with <code>export</code> to prevent accidental use by callers.
+
+Code marked with the Doxygen tag <code>@unstable</code> are considered unstable methods. Unstable methods are similar to internal methods, except that unstable methods are planned to eventually be promoted to stable methods and be used by callers. The Doxygen documentation MAY contain an explanation as to why that method is still considered unstable, and MAY offer an expected minor or major version after which the method is expected to be promoted to stable, but this version is not binding; it MAY change without notice.
