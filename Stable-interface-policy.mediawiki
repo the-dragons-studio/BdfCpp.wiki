@@ -6,9 +6,11 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 #Once code or behaviour is marked deprecated, it MAY be removed or breakingly refactored in the next major version as defined by Semantic Versioning.
 #Deprecations MUST NOT occur in patch versions; they MAY only occur in minor or major versions.
 #Deprecated code MUST be deprecated for one whole major version cycle before it is eligible for removal or refactoring under item 1. For example, one MUST NOT remove code in 3.0.0 that was not deprecated during any 2.x.x version.
-#Code that is wholly deprecated MUST be marked with the Doxygen tag <code>@deprecated since x.y.z</code>, where x.y.z is the version after which the deprecation became active. The <code>@deprecated</code> tag may contain other explanatory information, such as exactly which behaviour of the method is deprecated out of its given functionality, and which alternatives will be available.
+#Code that is wholly deprecated MUST be marked with the Doxygen tag <code>@deprecated since x.y.z</code>, where x.y.z is the version at which the deprecation became active. The <code>@deprecated</code> tag may contain other explanatory information, such as exactly which behaviour of the method is deprecated out of its given functionality, and which alternatives will be available.
+#Code that is partially deprecated (for example, passing a parameter, or certain specific parameters) SHOULD NOT be marked with the Doxygen tag <code>@deprecated since x.y.z</code>. Instead, a textual note where the deprecated behaviour is documented is sufficient.
+#*Example: <code>@param bool If true, do this specific thing. Deprecated since x.y.z.</code>
 #Code marked as deprecated MUST also be marked with the C++ attribute <code>[[deprecated]]</code> IFF it is appropriate to do so.
-#Callers SHOULD be prepared to notice and remove dependency on deprecated behaviour when upgrading to a major version; especially if it is also tagged <code>[[deprecated]]</code> under the terms of item 5.
+#Callers SHOULD be prepared to notice and remove dependency on deprecated behaviour when upgrading to a major version; especially if it is also tagged <code>[[deprecated]]</code> under the terms of item 6.
 
 ==Stable==
 #The following subsections document the stability of performing certain actions with BdfCpp objects and methods.
