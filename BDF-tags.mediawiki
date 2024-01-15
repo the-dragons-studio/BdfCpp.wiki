@@ -1,0 +1,23 @@
+This is a list of valid tags available for use with BdfCpp.
+
+==Echo value (future v3.0)==
+An echo value instructs the library to reference another tag within the same namespace and use it in place of a unique definition for this tag. Reads to this value will instead read from the key referenced in quotation marks. All writes to this value will also affect the original as well.
+
+===Human-readable syntax===
+<code>&"tag name or key"</code>
+
+Where:
+*<code>&</code> marks the tag as an echo object.
+*<code>tag name or key</code> is the key which will be referenced when reads or writes to this value are necessary.
+
+===Examples===
+<pre>
+{
+    "original": "Hello echo value!",
+    "imposter": &"original", // References value named "original"
+    "list": [
+        "Hello echo value again!",
+        &"0" // References value with index 0
+    ]
+}
+</pre>
