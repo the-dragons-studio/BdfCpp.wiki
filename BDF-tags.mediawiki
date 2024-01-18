@@ -1,5 +1,11 @@
 This is a list of valid tags available for use with BdfCpp.
 
+==Long double (future v3.0==
+A long double tag corresponds to the C++ type <code>long double</code>. Its precision is compiler-dependent, unlike a long type tag, which is always 64 bits.
+
+===Human-readable syntax===
+<code>0.12345W</code>
+
 ==Echo value (future v3.0)==
 An echo value instructs the library to reference another tag within the same namespace and use it in place of a unique definition for this tag. Reads to this value will instead read from the key referenced in quotation marks. All writes to this value will also affect the original as well.
 
