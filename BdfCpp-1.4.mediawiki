@@ -9,6 +9,6 @@
 *Some convenience functions such as <code>explicit operator bool()</code> for BdfObject and move constructors/assignment for BdfReader.
 
 ==Deprecations==
-*All getters for <code>BdfList::Item</code> pointers and overloads that take them will be marked private from 2.0 onwards. Direct accessing BdfList's linked list will no longer be permitted for safety.
-*<code>BdfNamedList::remove()</code> due to its surprising effect of not just removing elements, but returning them. These will be replaced with <code>BdfNamedList::pop()</code> in 2.0.0, and a new method will take its place that actually deletes elements.
-*Implicit construction of BdfReaderHuman using std::string and std::wstring. These constructors will be marked explicit from 2.0 onwards to prevent accidental construction.
+*All getters for <code>BdfList::Item</code> pointers and overloads that take them will be marked private from 2.0 onwards. Direct accessing BdfList's linked list will no longer be permitted from 2.0 onward.
+*<code>BdfNamedList::remove()</code> due to its surprising effect of not just removing elements, but returning them and requiring the caller to explictly delete them. These will be renamed to <code>BdfNamedList::pop()</code> in 2.0, and a new method will take its place that actually deletes elements.
+*Implicit construction of BdfReaderHuman using std::string and std::wstring. These constructors will be marked explicit from 2.0 onwards to prevent accidental construction, since constructing a BdfReader implictly from an arbitary string is almost certainly wrong.
