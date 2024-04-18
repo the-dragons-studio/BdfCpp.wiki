@@ -3,7 +3,7 @@
 ==New additions==
 *BdfList method additions:
 **<code>find()</code> and <code>findKey()</code>: Given a BdfObject, finds the object's iterator or key respectively in the list.
-**<code>reserve()</code>: Ensure that up to a given number of elements are present and writable in the list.
+**<code>reserve()</code>: Ensure that up to a given number of elements are present and writable in the list. If the requested size is smaller or equal to the current size, this method has no effect. Otherwise, additional undefined BdfObjects are added until the size matches the requested size.
 **<code>resize()</code>: Forces the list to be the given size. If the requested size is smaller than the current size, elements starting from the end up until the requested size are discarded. If the requested size is larger, has the same effect as <code>reserve()</code>
 **<code>shrinkUndefinedObjects()</code>: Remove elements containing only undefined BdfObjects up until the first defined BdfObject.
 **<code>cleanupUndefinedObjects()</code>: Purge all undefined BdfObjects from the list.
