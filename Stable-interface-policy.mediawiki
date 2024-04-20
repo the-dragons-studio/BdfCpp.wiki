@@ -6,22 +6,21 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 #Once code or behaviour is marked deprecated, it MAY be removed or breakingly refactored in the next major version as defined by Semantic Versioning.
 #Deprecations MUST NOT occur in patch versions; they MAY only occur in minor or major versions.
 #Deprecated code MUST be deprecated for one whole major version cycle before it is eligible for removal or refactoring under item 1. For example, one MUST NOT remove code in 3.0.0 that was not deprecated during any 2.x.x version.
-#Code that is wholly deprecated MUST be marked with the Doxygen tag <code>@deprecated since x.y.z</code>, where x.y.z is the version at which the deprecation became active. The <code>@deprecated</code> tag may contain other explanatory information, such as exactly which behaviour of the method is deprecated out of its given functionality, and which alternatives will be available.
+#Code that is wholly deprecated MUST be marked with the Doxygen tag <code>@deprecated since x.y.z</code>, where x.y.z is the version at which the deprecation became active. The <code>@deprecated</code> tag may contain other explanatory information, such as exactly which behaviour of the method is deprecated out of its given functionality, and which alternatives will be available in this or a future version.
 #Code that is partially deprecated (for example, passing a parameter, or certain specific parameters) SHOULD NOT be marked with the Doxygen tag <code>@deprecated since x.y.z</code>. Instead, a textual note where the deprecated behaviour is documented is sufficient.
 #*Example: <code>@param bool If true, do this specific thing. Deprecated since x.y.z.</code>
 #Code marked as deprecated MUST also be marked with the C++ attribute <code>[[deprecated]]</code> IFF it is appropriate to do so.
-#It is permissible for a minor version to retract a deprecation IFF a major version did not then remove or refactor the code that retracting the deprecation was proposed for.
+#A minor version MAY retract a deprecation IFF a major version did not then remove or refactor the code that retracting the deprecation was proposed for.
 #Callers SHOULD be prepared to notice and remove dependency on deprecated behaviour when upgrading to a major version; especially if it is also tagged <code>[[deprecated]]</code> under the terms of item 6.
 
 ==Stable==
 #The following subsections document the stability of performing certain actions with BdfCpp objects and methods. Stable gurantees provide additional protection that is not ordinarily provided by this stable interface policy.
-#To provide a stability gurantee where one is not normally given, use the Doxygen tag <code>@stable (gurantee)</code>.
-#A stability gurantee can be retracted using the Doxygen tag <code>@unstable (gurantee)</code>. Retractions of stability gurantees are considered a breaking change and must thus only be performed pursuant to the Deprecations guide.
+#A method may provide an OPTIONAL stability gurantee where one is not normally given by using the Doxygen tag <code>@stable (gurantee)</code>.
+#A stability gurantee can be retracted using the Doxygen tag <code>@unstable (gurantee)</code>. Retractions of stability gurantees are considered a breaking change and MUST thus only be performed pursuant to the Deprecations guide.
 
 ===Stable to call===
-#All public methods with this gurantee may be called by any depending code.
-#This gurantee applies to all methods, except internal methods, unstable methods, and methods that have specifically retracted the gurantee.
-#Callers MUST NOT attempt to use any method or class marked <code>@internal</code>. Those are for internal use by BdfCpp native code only, and may present hidden, undocumented dangers. These methods are not subject to the deprecation policy; they MAY breakingly change at any time. Note that the act of marking a method previously not marked <code>@internal</code> as <code>@internal</code> is itself subject to the deprecation policy.
+#Methods this gurantee may be called by any depending code.
+#All public methods MUST have this gurantee, except internal methods, unstable methods, and methods that have specifically retracted the gurantee.
 
 ==Stable to extend==
 #Classes marked <code>@stable to extend</code> MAY be safely inherited from.
@@ -33,6 +32,6 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 #At this time, the only classes marked <code>@newable</code> are BdfReader and all its subclasses.
 
 ==Internal and unstable==
-Code marked with the Doxygen tag <code>@internal</code> are considered internal methods. Internal methods are exempt from the deprecation policy. Public methods MUST NOT attempt to use them, even if there appears to be no alternative available, as they may change without notice. Where possible, the method SHOULD be marked <code>private</code> to prevent accidental use by callers. In BdfCpp v3.0 (which is planned to be a C++23 module, rather than header-based), the library SHOULD NOT mark them with <code>export</code> to prevent accidental use by callers.
+Code marked with the Doxygen tag <code>@internal</code> are considered internal methods. Internal methods are exempt from the deprecation policy. Public methods MUST NOT attempt to use them, even if there appears to be no alternative available, as they may change without notice. Where possible, the method SHOULD be marked <code>private</code> to prevent accidental use by callers. In BdfCpp v3.0 (which is planned to be a C++23 module, rather than header-based), the library SHOULD NOT mark them with <code>export</code> to prevent accidental use by callers. A method that was previously public MAY be later marked as internal, but the act of marking a method previously not marked <code>@internal</code> as <code>@internal</code> is itself subject to the deprecation policy.
 
 Code marked with the Doxygen tag <code>@unstable</code> are considered unstable methods. Unstable methods are similar to internal methods, except that unstable methods are planned to eventually be promoted to stable methods and be used by callers. The Doxygen documentation MAY contain an explanation as to why that method is still considered unstable, and MAY offer an expected minor or major version after which the method is expected to be promoted to stable, but this version is not binding; it MAY change without notice.
