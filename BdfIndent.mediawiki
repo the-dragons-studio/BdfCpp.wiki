@@ -1,0 +1,6 @@
+'''BdfIndent''' allows configuration of how serialisation of BDF data into a human-readable form shall be performed.
+
+==Default==
+If no BdfIndent is provided, the default parameters are, since 2.0:
+* <code>indent</code>: <code>"    "</code> (four spaces)
+* <code>breaker</code>: <code>"\n"</code> (the newline character)
