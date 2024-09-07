@@ -1,6 +1,7 @@
 '''BdfIndent''' allows configuration of how serialisation of BDF data into a human-readable form shall be performed.
 
-==Default==
-If no BdfIndent is provided, the default parameters are, since 2.0:
-* <code>indent</code>: <code>"    "</code> (four spaces)
-* <code>breaker</code>: <code>"\n"</code> (the newline character)
+==Preset BdfIndent constants==
+From BdfCpp 2.0, some predefined BdfIndent constants are provided under the BdfIndent namespace.
+*<code>const BdfIndent BDFINDENT_MINIFIED("", "")</code>: No breaking or indenting. Useful for minified files.
+*<code>const BdfIndent BDFINDENT_TABBED("\t", "\n")</code>: Tabbed indenter.
+*<code>const BdfIndent BDFINDENT_4SPACES("    ", "\n")</code>: Four spaces indenter. This is the default in versions 2.0 onwards.
