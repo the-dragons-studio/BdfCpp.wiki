@@ -22,11 +22,15 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 #Methods this gurantee may be called by any depending code.
 #All public methods MUST have this gurantee, except internal methods, unstable methods, and methods that have specifically retracted the gurantee.
 
-==Stable to extend==
+===Stable to type===
+#Classes marked <code>@stable to type</code> MAY be safely mentioned in method signatures or return types.
+#All classes MUST have this gurantee, except internal classes, unstable classes, and classes that have specifically retracted the gurantee.
+
+===Stable to extend===
 #Classes marked <code>@stable to extend</code> MAY be safely inherited from.
 #At this time, the only class marked <code>@stable to extend</code> is <code>BdfReader</code> since 2.0.0.
 
-==Newable==
+===Newable===
 #Classes marked <code>@newable</code> MAY be safely created; either on the stack or on the heap.
 #Classes lacking this gurantee SHOULD NOT be created; however, nothing in this subsection implies that instances of non-marked or unstable newable classes may not be used by callers if a method uses them as a return value.
 #At this time, the only classes marked <code>@newable</code> are BdfReader and all its subclasses.
