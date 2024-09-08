@@ -1,5 +1,21 @@
 '''BdfIndent''' allows configuration of how serialisation of BDF data into a human-readable form shall be performed.
 
+==Examples==
+<pre>
+BdfReader reader;
+reader.getObject()->setList();
+
+// Some objects such as BdfCommentMultiLine allow you to set a BdfIndent object.
+BdfIndent doxygenStyleIndent("* ", "\n");
+BdfObject *comment = reader.getObject()->newMultiLineComment({"This is a Doxygen-styled BdfCommentMultiLine.", "It's full of stars!", "Diffraction spiked-shaped stars!", "That's a lot of Doxygen."});
+comment->setPrefix("*");
+comment->setIndent(doxygenStyleIndent);
+reader.getObject()->add(comment);
+
+// You can set a global BdfIndent to use when serialising a reader. In this case, we'll show off using a predefined BdfIndent.
+reader.serializeHumanReadable(std::cout, Bdf::BDFINDENT_TABBED);
+</pre>
+
 ==Preset BdfIndent constants==
 From BdfCpp 2.0, some predefined BdfIndent constants are provided under the BdfIndent namespace.
 *<code>const BdfIndent BDFINDENT_MINIFIED("", "")</code>: No breaking or indenting. Useful for minified files.
