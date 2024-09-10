@@ -14,5 +14,8 @@ The exact requirements for BdfCpp depend on which version you would like to inst
 |C++20<ref>When including this library, C++17 may be used, but operator<=> and operator== will become unavailable.</ref>, CMake<br>'''Optional:''' zlib (required for GZip compatibility), xz (required for XZ compatibility)
 |}
 
+==Building==
+'''Note: Point releases of BdfCpp usually have pre-built binaries for some systems, for example Windows mingw64. If you would like to install the latest version from master or a point release does not have a pre-built binary for your system, read on.
+
 ==Notes==
 <references/>
