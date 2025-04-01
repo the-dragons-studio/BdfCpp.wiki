@@ -1,0 +1,5 @@
+'''bdfconvert''' is a simple utility to read BDF files from standard input and display them at standard output.
+
+==Usage==
+Assuming access to <code>cat</code> or similar utility to display the contents of a file at standard output:
+*Output the contents of <code>fibonacci.bdf</code> as human-readable syntax: <code>cat ./fibonacci.bdf > bdfconvert --mode human</code>
