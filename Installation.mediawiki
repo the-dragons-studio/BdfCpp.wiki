@@ -19,6 +19,10 @@ The exact requirements for BdfCpp depend on which version you would like to inst
 
 ==Building==
 '''Note: Point releases of BdfCpp usually have pre-built binaries for some systems, for example Windows mingw64. If you would like to install the latest version from master or a point release does not have a pre-built binary for your system, read on.
+#Unpack BdfCpp to a chosen folder.
+#Navigate to the BdfCpp source folder in a command line window.
+#Run cmake . using your preferred command line arguments (e.g. cmake . -G MinGW Makefiles)
+#Use the generated project files to build the project.
 
 ==Notes==
 <references/>
