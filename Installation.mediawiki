@@ -10,8 +10,11 @@ The exact requirements for BdfCpp depend on which version you would like to inst
 |1.4
 |C++11, CMake
 |-
+|1.5
+|C++20<ref>When including this library, C++11 thru 17 may be used, but operator<=> and operator== will become unavailable.</ref>, CMake
+|-
 |2.0
-|C++20<ref>When including this library, C++17 may be used, but operator<=> and operator== will become unavailable.</ref>, CMake<br>'''Optional:''' zlib (required for GZip compatibility), xz (required for XZ compatibility)
+|C++20, CMake<br>'''Optional:''' zlib (required for GZip compatibility), xz (required for XZ compatibility)
 |}
 
 ==Building==
