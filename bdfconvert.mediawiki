@@ -1,5 +1,44 @@
 '''bdfconvert''' is a simple utility to read BDF files from standard input and display them at standard output.
+Note that this article only applies to the rewritten <code>bdfconvert</code> that ships with BdfCpp 1.5.0 or later.
 
-==Usage==
+==Basic usage==
+<code>bdfconvert</code>, when run without any other arguments, will:
+# Read possible BDF data from standard input.
+# Determine what type of BDF data it can be parsed as.
+# Output the result to standard output.
+
+It is recommended that you use another command line tool such as <code>cat</code>/<code>Get-Content</code> to provide the standard input.
+
+==Arguments==
+Due to character limits, the shorthand for arguments may not always match the initial of the full name. An alternative idiom will be indicated in brackets in that case.
+
+* <code>-i</code>/<code>--input-mode</code>: Determines the type of BDF data that you would like to input. If <code>auto</code> is selected, <code>bdfconvert</code> will try all other possible BDF data types. If they all fail to unserialise the data, an error will be thrown.
+* <code>-o</code>/<code>--output-mode</code>: Determines the type of BDF data that you would like to output. If <code>auto</code> is selected, the output data will always be <code>human</code> if standard output is being used. This is to prevent possible damage to a terminal window if standard output is sent there. Otherwise, human-readable data will select <code>binary</code>, and binary as well as compressed data will select <code>human</code>.
+* <code>-f</code> (file)/<code>--input-file</code>: If you need to read BDF data from a file, specify its path here. Leave this argument unspecified to read from standard input instead. An error will be thrown if <code>bdfconvert</code> is not able to access the file.
+* <code>-w</code> (write)/<code>--output-file</code>: If you need to write BDF data to a file, specify its path here. Leave this argument unspecified to write to standard output instead.
+* Indent options for when <code>bdfconvert</code> outputs human-readable data. No effect on any other mode, and mutually exclusive:
+**<code>-n</code> (mi'''n'''ified)/<code>--minify</code>: Optimise output to consume as little characters as possible. This is the default behaviour, but you can specify it explicitly to safeguard against possible default change in the future.
+**<code>-p</code>/<code>--pretty</code>: Optimise output to look pretty.
+
+==Examples==
+Basic use of arguments:
+*Reparse the contents of <code>minified.hbdf</code> prettily to standard output: <code>bdfconvert --input-file ./minified.hbdf --pretty</code>
+*Minify the contents of <code>pretty.hbdf</code>, reducing its filesize, then saving it to <code>minified.hbdf</code>: <code>bdfconvert --input-file ./pretty.hbdf --output-file ./minified.hbdf --minify</code>
+*Check for possible errors in <code>badbdf.hbdf</code> without writing any output: <code>bdfconvert --validate --input-file ./badbdf.hbdf</code>
+
+The above examples, but now with shorthand arguments:
+*Reparse the contents of <code>minified.hbdf</code> prettily to standard output: <code>bdfconvert -f ./minified.hbdf -p</code>
+*Minify the contents of <code>pretty.hbdf</code>, reducing its filesize, then saving it to <code>minified.hbdf</code>: <code>bdfconvert -f ./pretty.hbdf -w ./minified.hbdf -n</code>
+*Check for possible errors in <code>badbdf.hbdf</code> without writing any output: <code>bdfconvert -V -f ./badbdf.hbdf</code>
+
 Assuming access to <code>cat</code> or similar utility to display the contents of a file at standard output:
-*Output the contents of <code>fibonacci.bdf</code> as human-readable syntax: <code>cat ./fibonacci.bdf > bdfconvert --mode human</code>
+*Output the contents of <code>fibonacci.bdf</code> as human-readable syntax: <code>cat ./fibonacci.bdf > bdfconvert --output human</code>
+
+==Exit codes==
+The exit code indicates the result of <code>bdfconvert</code> without needing to check if the outputs were generated.
+* 0: Successful execution. Or, you passed <code>bdfconvert</code> the <code>--help</code> or <code>--version</code> arguments and <code>bdfconvert</code> successfully outputted the requested information, then exited.
+* 1: Set when the arguments you passed to <code>bdfconvert</code> are invalid.
+* 2: Set when an error occured during BDF data input.
+* 3: Set when an error occured during BDF data unserialisation.
+* 4: Set when an error occured during BDF data serialisation.
+* 5: Set when an error occured during BDF data output.
