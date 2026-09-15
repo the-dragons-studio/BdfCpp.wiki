@@ -19,6 +19,7 @@ Due to character limits, the shorthand for arguments may not always match the in
 * Indent options for when <code>bdfconvert</code> outputs human-readable data. No effect on any other mode, and mutually exclusive:
 **<code>-n</code> (mi'''n'''ified)/<code>--minify</code>: Optimise output to consume as little characters as possible. This is the default behaviour, but you can specify it explicitly to safeguard against possible default change in the future.
 **<code>-p</code>/<code>--pretty</code>: Optimise output to look pretty.
+**<code>--version</code>: Displays the version of BdfCpp the bdfconvert library is using, then exits.
 
 ==Examples==
 Basic use of arguments:
