@@ -1,3 +1,3 @@
-'''BdfCommentMultiLine''' objects allow you to insert and format multi-line comments into human-readable BDF data from BdfCpp 2.0 onwards.
+'''BdfCommentCStyle''' objects allow you to insert and format multi-line comments into human-readable BDF data from BdfCpp 1.5 onwards.
 
 Since comments are ignored on parsing a BDF file, they cannot be obtained from unserialising data. They also have no effect on serialising binary BDF data.
