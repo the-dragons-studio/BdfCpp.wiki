@@ -1,0 +1,46 @@
+This article describes the '''version numbering''' system used for BdfCpp.
+
+==Full releases==
+Full releases have a version number that consists of three integers joined together by full stop symbols, such as 1.5.0, 2.0.0, 1.4.6, with '''no extra tags attached to the end'''.
+
+The reported version number as found in <code>Bdf::getLibraryVersion()</code> will match.
+
+A matching tag and GitHub release are made in the repository.
+
+These version numbers are interpreted pursuant to Semantic Versioning 2.0.0,
+
+==Development releases==
+===Git branch===
+All development releases report:
+*The targeted full version number as described above, '''and''':
+*The "-alpha" suffix.
+
+The reported version number as found in <code>Bdf::getLibraryVersion()</code> will match.
+
+Tags for alpha releases are generally not created.
+
+The stability guarantees found in Semantic Versioning 2.0.0 given the targeted full version number '''do not apply'''.
+
+===Beta snapshots===
+Occasionally, '''beta snapshots''' will be tagged and released. These consist of:
+*The targeted full version number as described above, '''and''':
+*The "-beta" suffix, '''and''':
+*An integer starting from 1 and incremented for each beta snapshot that already existed prior to this one, separated by a full stop.
+
+For example, '''1.5.0-beta.1'''.
+
+The reported version number as found in <code>Bdf::getLibraryVersion()</code> will instead be for '''the alpha releases for that branch'''.
+
+The stability guarantees found in Semantic Versioning 2.0.0 given the targeted full version number '''do not apply'''.
+
+===Release candidates===
+Occasionally, '''release candidates''' will be tagged and released. These consist of:
+*The targeted full version number as described above, '''and''':
+*The "-rc" suffix, '''and''':
+*An integer starting from 1 and incremented for each release candidate that already existed prior to this one, separated by a full stop.
+
+For example, '''1.5.0-rc.1'''.
+
+The reported version number as found in <code>Bdf::getLibraryVersion()</code> will instead be for '''the targeted full version number'''.
+
+The stability guarantees found in Semantic Versioning 2.0.0 given the targeted full version number '''apply''', and a release candidate must not be created if it would violate those guarantees.
