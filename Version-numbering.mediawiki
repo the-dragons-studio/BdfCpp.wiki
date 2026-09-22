@@ -41,6 +41,8 @@ Occasionally, '''release candidates''' will be tagged and released. These consis
 
 For example, '''1.5.0-rc.1'''.
 
-The reported version number as found in <code>Bdf::getLibraryVersion()</code> will instead be for '''the targeted full version number'''.
+The reported version number as found in <code>Bdf::getLibraryVersion()</code> will match.
+
+If a version has at least one release candidate, the only change that is permitted from the tagging of the latest release candidate to the release of the full release is updating of version numbers to the targeted version. It is expected release candidates will be subject to a stringent series of tests before a full release based on one.
 
 The stability guarantees found in Semantic Versioning 2.0.0 given the targeted full version number '''apply''', and a release candidate must not be created if it would violate those guarantees.
